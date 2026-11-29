@@ -62,9 +62,11 @@ else
 app.UseHttpsRedirection();
 
 app.UseRouting();
-app.MapControllers(); 
-
+app.UseAuthentication();
+app.UseAuthorization();
 app.UseAntiforgery();
+
+app.MapControllers();
 
 app.MapStaticAssets();
 app.MapRazorComponents<App>()
